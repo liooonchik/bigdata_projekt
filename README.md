@@ -96,4 +96,9 @@ lotniska i linie z ≥ 20 000 lotów.
 
 **Do czego:** szkice kodu notatników `02_jakosc.py` i `03_analiza.py` i `04_model.py`, poprawki mojej wersji pobierania, Konwersja pliku README z formatu .txt na format .md.
 
+**Przykładowe polecenia:**
+„Wybrałem temat 14 i już zacząłem go robić: utworzyłem folder projektu, plik w Pythonie i próbowałem pobrać dane. Oto mój kod — jeśli trzeba, popraw go i powiedz mi, co robić dalej.”
+„Przygotuj teraz notatnik 02_jakosc. Oto moja ostateczna wersja 01_pozyskanie.”
+„Oto moje 02 i 01, przygotuj teraz 03.”
+
 **Weryfikacja:** wyniki analizy sprawdziłem drugą techniką (SQL w DuckDB vs Polars — zgodność dla wszystkich 99 lotnisk).
