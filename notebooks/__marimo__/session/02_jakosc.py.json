@@ -1,0 +1,133 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.25.2",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "506d80d66b392e5c7bfe24dc3a96426a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"02-jakosc-danych-opoznienia-lotow-w-usa\">02 \u00b7 Jako\u015b\u0107 danych - op\u00f3\u017anienia lot\u00f3w w USA</h1>\n<ol>\n<li>ZIP: Parquet z <strong>jawnymi typami</strong> (b\u0142\u0119dne warto\u015bci = <code>null</code>).</li>\n<li>Raport jako\u015bci <strong>przed</strong>: braki, duplikaty, warto\u015bci spoza zakresu.</li>\n<li>Poprawki (ka\u017cda policzona): usuwamy duplikaty i rekordy niemo\u017cliwe, nierealne op\u00f3\u017anienia = <code>null</code>,\n   usuwamy lot wykonany bez <code>ArrDelay</code>. Loty odwo\u0142ane i przekierowane <strong>zostaj\u0105</strong> (kolumna <code>Status</code>).</li>\n<li>Raport <strong>po</strong>, wp\u0142yw poprawek na wyniki, zapis <code>data/processed/cleaned_flights.parquet</code>.</li>\n</ol></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "024b9c63f29b141ba53d4e6cd2774281",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "570c044dc618cebee8cd6c402950993b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><marimo-progress data-title='&quot;ZIP \u2192 Parquet&quot;' data-total='24' data-progress='24' data-rate='889.61' data-eta='0.0'></marimo-progress></div>"
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "flights_2023_01: start\u2026\nflights_2023_01: ju\u017c by\u0142 (0 s)\nflights_2023_02: start\u2026\nflights_2023_02: ju\u017c by\u0142 (0 s)\nflights_2023_03: start\u2026\nflights_2023_03: ju\u017c by\u0142 (0 s)\nflights_2023_04: start\u2026\nflights_2023_04: ju\u017c by\u0142 (0 s)\nflights_2023_05: start\u2026\nflights_2023_05: ju\u017c by\u0142 (0 s)\nflights_2023_06: start\u2026\nflights_2023_06: ju\u017c by\u0142 (0 s)\nflights_2023_07: start\u2026\nflights_2023_07: ju\u017c by\u0142 (0 s)\nflights_2023_08: start\u2026\nflights_2023_08: ju\u017c by\u0142 (0 s)\nflights_2023_09: start\u2026\nflights_2023_09: ju\u017c by\u0142 (0 s)\nflights_2023_10: start\u2026\nflights_2023_10: ju\u017c by\u0142 (0 s)\nflights_2023_11: start\u2026\nflights_2023_11: ju\u017c by\u0142 (0 s)\nflights_2023_12: start\u2026\nflights_2023_12: ju\u017c by\u0142 (0 s)\nflights_2024_01: start\u2026\nflights_2024_01: ju\u017c by\u0142 (0 s)\nflights_2024_02: start\u2026\nflights_2024_02: ju\u017c by\u0142 (0 s)\nflights_2024_03: start\u2026\nflights_2024_03: ju\u017c by\u0142 (0 s)\nflights_2024_04: start\u2026\nflights_2024_04: ju\u017c by\u0142 (0 s)\nflights_2024_05: start\u2026\nflights_2024_05: ju\u017c by\u0142 (0 s)\nflights_2024_06: start\u2026\nflights_2024_06: ju\u017c by\u0142 (0 s)\nflights_2024_07: start\u2026\nflights_2024_07: ju\u017c by\u0142 (0 s)\nflights_2024_08: start\u2026\nflights_2024_08: ju\u017c by\u0142 (0 s)\nflights_2024_09: start\u2026\nflights_2024_09: ju\u017c by\u0142 (0 s)\nflights_2024_10: start\u2026\nflights_2024_10: ju\u017c by\u0142 (0 s)\nflights_2024_11: start\u2026\nflights_2024_11: ju\u017c by\u0142 (0 s)\nflights_2024_12: start\u2026\nflights_2024_12: ju\u017c by\u0142 (0 s)\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "363a3ac3fbc3465546331d4e76a20916",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "3ae673fb99c095f1448ab7610b4ff547",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"raport-jakosci-przed\">Raport jako\u015bci \u2014 PRZED</h2>\n<span class=\"paragraph\"><strong>Liczba rekord\u00f3w: 13,926,960</strong> \u2705 (\u2265 10 mln)</span>\n<h3 id=\"braki-per-kolumna\">Braki per kolumna</h3>\n<span class=\"paragraph\">Odwo\u0142any lot nie ma <code>DepTime</code>; kolumny <code>\u2026Delay</code> BTS wype\u0142nia tylko dla sp\u00f3\u017anie\u0144 \u2265 15 min.</span></span><marimo-ui-element object-id='PKri-0' random-id='c30f4dfd-9bee-1148-559f-0f6b0fc7443e'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;kolumna&#92;&quot;:&#92;&quot;CarrierDelay&#92;&quot;,&#92;&quot;braki&#92;&quot;:11090298,&#92;&quot;% wierszy&#92;&quot;:79.63},{&#92;&quot;kolumna&#92;&quot;:&#92;&quot;WeatherDelay&#92;&quot;,&#92;&quot;braki&#92;&quot;:11090298,&#92;&quot;% wierszy&#92;&quot;:79.63},{&#92;&quot;kolumna&#92;&quot;:&#92;&quot;NASDelay&#92;&quot;,&#92;&quot;braki&#92;&quot;:11090298,&#92;&quot;% wierszy&#92;&quot;:79.63},{&#92;&quot;kolumna&#92;&quot;:&#92;&quot;LateAircraftDelay&#92;&quot;,&#92;&quot;braki&#92;&quot;:11090298,&#92;&quot;% wierszy&#92;&quot;:79.63},{&#92;&quot;kolumna&#92;&quot;:&#92;&quot;ArrDelay&#92;&quot;,&#92;&quot;braki&#92;&quot;:218310,&#92;&quot;% wierszy&#92;&quot;:1.57},{&#92;&quot;kolumna&#92;&quot;:&#92;&quot;DepDelay&#92;&quot;,&#92;&quot;braki&#92;&quot;:177499,&#92;&quot;% wierszy&#92;&quot;:1.27},{&#92;&quot;kolumna&#92;&quot;:&#92;&quot;DepTime&#92;&quot;,&#92;&quot;braki&#92;&quot;:177128,&#92;&quot;% wierszy&#92;&quot;:1.27},{&#92;&quot;kolumna&#92;&quot;:&#92;&quot;FlightNumber&#92;&quot;,&#92;&quot;braki&#92;&quot;:1,&#92;&quot;% wierszy&#92;&quot;:0.0}]&quot;' data-total-rows='8' data-total-columns='3' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;kolumna&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;braki&quot;,[&quot;integer&quot;,&quot;u32&quot;]],[&quot;% wierszy&quot;,[&quot;number&quot;,&quot;f64&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element><span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"braki-arrdelay-normalne-czy-defekt\">Braki <code>ArrDelay</code> \u2014 normalne czy defekt?</h3></span><marimo-ui-element object-id='PKri-1' random-id='4fc4e594-ab23-21af-a170-74af4a1795c0'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;odwo&#92;&#92;u0142any (oczekiwane)&#92;&quot;:184258,&#92;&quot;przekierowany (oczekiwane)&#92;&quot;:34051,&#92;&quot;wykonany (DEFEKT)&#92;&quot;:1}]&quot;' data-total-rows='1' data-total-columns='3' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;odwo\u0142any (oczekiwane)&quot;,[&quot;integer&quot;,&quot;u32&quot;]],[&quot;przekierowany (oczekiwane)&quot;,[&quot;integer&quot;,&quot;u32&quot;]],[&quot;wykonany (DEFEKT)&quot;,[&quot;integer&quot;,&quot;u32&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element><span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"duplikaty-i-wartosci-spoza-zakresu\">Duplikaty i warto\u015bci spoza zakresu</h3></span><marimo-ui-element object-id='PKri-2' random-id='d28d4bf3-67b2-839c-120f-78b8b4ac47e1'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;kontrola&#92;&quot;:&#92;&quot;Duplikaty (wg klucza lotu)&#92;&quot;,&#92;&quot;wiersze&#92;&quot;:0},{&#92;&quot;kontrola&#92;&quot;:&#92;&quot;FlightDate brak lub poza 2023&#92;&#92;u20132024&#92;&quot;,&#92;&quot;wiersze&#92;&quot;:0},{&#92;&quot;kontrola&#92;&quot;:&#92;&quot;CRSDepTime niemo&#92;&#92;u017cliwy (poza 0&#92;&#92;u20132400, minuty &#92;&#92;u2265 60)&#92;&quot;,&#92;&quot;wiersze&#92;&quot;:0},{&#92;&quot;kontrola&#92;&quot;:&#92;&quot;Distance &#92;&#92;u2264 0 lub brak&#92;&quot;,&#92;&quot;wiersze&#92;&quot;:0},{&#92;&quot;kontrola&#92;&quot;:&#92;&quot;DepDelay/ArrDelay poza [-180; 3000] min&#92;&quot;,&#92;&quot;wiersze&#92;&quot;:22},{&#92;&quot;kontrola&#92;&quot;:&#92;&quot;Lot wykonany bez ArrDelay&#92;&quot;,&#92;&quot;wiersze&#92;&quot;:1}]&quot;' data-total-rows='6' data-total-columns='2' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;kontrola&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;wiersze&quot;,[&quot;integer&quot;,&quot;i64&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "da33d1120e75ef57b8a2d46b25226c06",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "2958600f550acf65d80e0fbf699785b1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"raport-jakosci-po-przed-vs-po\">Raport jako\u015bci \u2014 PO (przed vs po)</h2>\n<span class=\"paragraph\">Wszystkie kontrole powinny mie\u0107 po = 0.</span></span><marimo-ui-element object-id='SFPL-0' random-id='cd05c696-c27f-cf09-a91a-088e5ede655c'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;miara&#92;&quot;:&#92;&quot;Liczba rekord&#92;&#92;u00f3w&#92;&quot;,&#92;&quot;przed&#92;&quot;:13926960,&#92;&quot;po&#92;&quot;:13926938},{&#92;&quot;miara&#92;&quot;:&#92;&quot;Duplikaty (wg klucza lotu)&#92;&quot;,&#92;&quot;przed&#92;&quot;:0,&#92;&quot;po&#92;&quot;:0},{&#92;&quot;miara&#92;&quot;:&#92;&quot;FlightDate brak lub poza 2023&#92;&#92;u20132024&#92;&quot;,&#92;&quot;przed&#92;&quot;:0,&#92;&quot;po&#92;&quot;:0},{&#92;&quot;miara&#92;&quot;:&#92;&quot;CRSDepTime niemo&#92;&#92;u017cliwy (poza 0&#92;&#92;u20132400, minuty &#92;&#92;u2265 60)&#92;&quot;,&#92;&quot;przed&#92;&quot;:0,&#92;&quot;po&#92;&quot;:0},{&#92;&quot;miara&#92;&quot;:&#92;&quot;Distance &#92;&#92;u2264 0 lub brak&#92;&quot;,&#92;&quot;przed&#92;&quot;:0,&#92;&quot;po&#92;&quot;:0},{&#92;&quot;miara&#92;&quot;:&#92;&quot;DepDelay/ArrDelay poza [-180; 3000] min&#92;&quot;,&#92;&quot;przed&#92;&quot;:22,&#92;&quot;po&#92;&quot;:0},{&#92;&quot;miara&#92;&quot;:&#92;&quot;Lot wykonany bez ArrDelay&#92;&quot;,&#92;&quot;przed&#92;&quot;:1,&#92;&quot;po&#92;&quot;:0}]&quot;' data-total-rows='7' data-total-columns='3' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;miara&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;przed&quot;,[&quot;integer&quot;,&quot;i64&quot;]],[&quot;po&quot;,[&quot;integer&quot;,&quot;i64&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element><span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"wpyw-poprawek-na-wyniki-opoznienie-przylotu-loty-wykonane\">Wp\u0142yw poprawek na wyniki (op\u00f3\u017anienie przylotu, loty wykonane)</h3></span><marimo-ui-element object-id='SFPL-1' random-id='33870ac8-7953-0703-e032-1f85d915e344'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;zbi&#92;&#92;u00f3r&#92;&quot;:&#92;&quot;przed&#92;&quot;,&#92;&quot;&#92;&#92;u015brednia [min]&#92;&quot;:6.87,&#92;&quot;mediana [min]&#92;&quot;:-6.0,&#92;&quot;P95 [min]&#92;&quot;:80.0},{&#92;&quot;zbi&#92;&#92;u00f3r&#92;&quot;:&#92;&quot;po&#92;&quot;,&#92;&quot;&#92;&#92;u015brednia [min]&#92;&quot;:6.86,&#92;&quot;mediana [min]&#92;&quot;:-6.0,&#92;&quot;P95 [min]&#92;&quot;:80.0}]&quot;' data-total-rows='2' data-total-columns='4' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;zbi\u00f3r&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;\u015brednia [min]&quot;,[&quot;number&quot;,&quot;f64&quot;]],[&quot;mediana [min]&quot;,[&quot;number&quot;,&quot;f64&quot;]],[&quot;P95 [min]&quot;,[&quot;number&quot;,&quot;f64&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "4767a804db2fd42f429a2eab2a070848",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"pomiar-i-wybor-formatu-o5-o7\">Pomiar i wyb\u00f3r formatu (O5, O7)</h2>\n<table>\n<thead>\n<tr>\n<th>pomiar</th>\n<th>wynik</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1 miesi\u0105c, zapytanie z ZIP/CSV vs z Parquet</td>\n<td><strong>0.59 s</strong> vs <strong>0.03 s</strong> (24\u00d7 szybciej)</td>\n</tr>\n<tr>\n<td>rozmiar: ZIP-y z BTS vs ko\u0144cowy Parquet</td>\n<td><strong>694 MB</strong> vs <strong>182 MB</strong></td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\"><strong>Wyb\u00f3r:</strong> jeden plik Parquet z kompresj\u0105 <code>zstd</code>. Format kolumnowy czyta tylko potrzebne kolumny i nie parsuje\ntekstu. Jeden plik wystarcza (\u2248 182 MB), wi\u0119c partycjonowanie nie jest potrzebne.</span>\n<span class=\"paragraph\"><strong>Do karty post\u0119pu (Lab 7):</strong> rekord\u00f3w po czyszczeniu: <strong>13,926,938</strong>, rozmiar: <strong>182 MB</strong>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}
