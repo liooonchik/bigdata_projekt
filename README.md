@@ -18,7 +18,11 @@ w ciągu dnia — czy lot poranny ma mniejsze szanse na spóźnienie niż wieczo
 | Zakres | styczeń 2023 – grudzień 2024 (24 miesięczne archiwa ZIP) |
 | Rozmiar | **13 926 960 rekordów** przed czyszczeniem, **13 926 938** po; ZIP-y ≈ 694 MB, końcowy Parquet ≈ 110 MB |
 
-Dane **nie są w repozytorium** (`data/` jest w `.gitignore`) — pobiera je notatnik `01_pozyskanie.py`.
+Folder `data/` oraz środowisko `.venv/` **nie znajdują się w repozytorium** (są pominięte w `.gitignore`) -
+nie zostały dołączone do wysyłki ze względu na duży rozmiar plików. Oba elementy można łatwo odtworzyć lokalnie:
+
+- **Środowisko (`.venv/`):** tworzy się automatycznie po uruchomieniu `uv sync` na podstawie `pyproject.toml` i `uv.lock`.
+- **Surowe i przetworzone dane (`data/raw/` oraz `data/processed/`):** pobiera je `01_pozyskanie.py` bezpośrednio z BTS, a do formatu Parquet przetwarza `02_jakosc.py`.
 
 ## Uruchomienie
 
