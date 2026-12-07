@@ -1,5 +1,5 @@
 [project]
-name = "bigdata-projekt-dovhopiatyi-claude"
+name = "bigdata-projekt-dovhopiatyi"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [project.scripts]
-bigdata-projekt-dovhopiatyi-claude = "bigdata_projekt_dovhopiatyi_claude:main"
+bigdata-projekt-dovhopiatyi = "bigdata_projekt_dovhopiatyi:main"
 
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14.0"]
